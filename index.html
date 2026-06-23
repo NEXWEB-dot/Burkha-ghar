@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burkha Ghar - Premium Fashion Online</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-blue': '#00a1e0',
+            'sale-orange': '#fd6500',
+            'grey-dark': '#2d2b2a',
+            'grey-light': '#f9f9f9',
+            'border-default': '#dee2e6',
+            'success-green': '#008827',
+            'danger-red': '#cc0000',
+          },
+          fontFamily: {
+            primary: ['Dosis', 'Arial', 'sans-serif'],
+            secondary: ['Dosis', 'sans-serif'],
+          },
+          maxWidth: { container: '1200px' },
+          borderRadius: { pill: '30px' },
+          aspectRatio: { product: '2/3' },
+        }
+      }
+    }
+  </script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Dosis',Arial,sans-serif;font-size:14px;color:#2d2b2a}
+    a{text-decoration:none;color:inherit}
+    .product-card .card-img{transition:transform .4s ease}
+    .product-card:hover .card-img{transform:scale(1.08)}
+    .product-card:hover .quick-view-bar{opacity:1;transform:translateY(0)}
+    .quick-view-bar{opacity:0;transform:translateY(100%);transition:all .3s ease}
+    .nav-link:hover{color:#fd6500}
+    .mega-menu{display:none}
+    .nav-item:hover .mega-menu{display:block}
+    /* Carousel */
+    .carousel-wrapper{position:relative;overflow:hidden}
+    .carousel-track{display:flex;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+    .carousel-slide{min-width:100%;position:relative}
+    .lookbook-img:hover{transform:scale(1.03)}
+    .overlay{background:rgba(0,0,0,.5);transition:opacity .3s}
+    .drawer{transition:transform .3s ease}
+    .drawer.open{transform:translateX(0)!important}
+    .toast{animation:slideUp .3s ease,fadeOut .3s ease 2.7s}
+    @keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeOut{from{opacity:1}to{opacity:0}}
+    .progress-bar{height:3px;background:#dee2e6}
+    .progress-bar-fill{height:100%;background:#00a1e0;transition:width .5s ease}
+    .wishlist-btn.active i:before{content:"\f004"}
+    .size-btn.selected{background:#2d2b2a;color:#fff}
+    .scroll-top{opacity:0;transition:opacity .3s}
+    .scroll-top.visible{opacity:1}
+    .dot-active{background:white!important}
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- PRODUCT DATA -->
+  <script>
+    const PRODUCTS = [
+      {id:1,name:"Floral Embroidered Burkha",category:"Burkha",fabric:"Cotton Dobby",type:"Embroidered",price:4000,salePrice:null,image:"1.jpg",sizes:["S","M","L","XL"]},
+      {id:2,name:"Classic Black Abaya",category:"Abaya",fabric:"Chiffon",type:"Plain",price:6500,salePrice:null,image:"2.jpg",sizes:["S","M","L","XL"]},
+      {id:3,name:"Silk Embroidered Niqab",category:"Niqab",fabric:"Silk",type:"Embroidered",price:3800,salePrice:null,image:"3.jpg",sizes:["Free Size"]},
+      {id:4,name:"Premium Cotton Hijab",category:"Hijab",fabric:"Cotton",type:"Printed",price:1200,salePrice:null,image:"4.jpg",sizes:["Free Size"]},
+      {id:5,name:"Printed Lawn Burkha",category:"Burkha",fabric:"Lawn",type:"Printed",price:4000,salePrice:2500,image:"5.jpg",sizes:["S","M","L","XL"]},
+      {id:6,name:"Embroidered Cotton Abaya",category:"Abaya",fabric:"Cotton",type:"Embroidered",price:5500,salePrice:3200,image:"6.jpg",sizes:["S","M","L"]},
+      {id:7,name:"Chiffon Niqab Set",category:"Niqab",fabric:"Chiffon",type:"Printed",price:3000,salePrice:1800,image:"7.jpg",sizes:["Free Size"]},
+      {id:8,name:"Premium Silk Hijab",category:"Hijab",fabric:"Silk",type:"Premium",price:2500,salePrice:1500,image:"8.jpg",sizes:["Free Size"]},
+    ];
+  </script>
+
+  <!-- TOP BAR -->
+  <div class="bg-grey-dark text-white text-center py-2 text-xs font-primary tracking-wide">
+    <div class="max-w-container mx-auto px-4 flex items-center justify-center gap-2">
+      <span>FREE SHIPPING ON ORDERS ABOVE PKR 3,000</span>
+      <span class="mx-2">|</span>
+      <span class="text-sale-orange font-bold cursor-pointer hover:underline" onclick="scrollToSection('sale-section')">SALE IS LIVE</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-border-default sticky top-0 z-50">
+    <div class="max-w-container mx-auto px-4">
+      <div class="flex items-center justify-between py-3">
+        <div class="flex items-center gap-4">
+          <button class="lg:hidden text-grey-dark text-xl" onclick="toggleMobileMenu()" aria-label="Menu"><i class="fa fa-bars"></i></button>
+          <button class="text-grey-dark text-lg hover:text-brand-blue transition-colors" onclick="toggleSearch()" aria-label="Search"><i class="fa fa-search"></i></button>
+        </div>
+        <div class="flex-1 text-center">
+          <a href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})" class="inline-block">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wider text-grey-dark font-primary uppercase">Burkha Ghar</h1>
+          </a>
+        </div>
+        <div class="flex items-center gap-4 text-grey-dark">
+          <button class="hover:text-brand-blue transition-colors" onclick="toggleAccount()" aria-label="Account"><i class="fa fa-user-o text-lg"></i></button>
+          <button class="hover:text-brand-blue transition-colors relative" onclick="toggleWishlistDrawer()" aria-label="Wishlist">
+            <i class="fa fa-heart-o text-lg"></i>
+            <span id="wishlist-count" class="absolute -top-2 -right-2 bg-sale-orange text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+          </button>
+          <button class="hover:text-brand-blue transition-colors relative" onclick="toggleCart()" aria-label="Cart">
+            <i class="fa fa-shopping-bag text-lg"></i>
+            <span id="cart-count" class="absolute -top-2 -right-2 bg-sale-orange text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav id="main-nav" class="hidden lg:block border-t border-border-default">
+      <div class="max-w-container mx-auto px-4">
+        <ul class="flex items-center justify-center gap-6 py-2 text-sm font-semibold uppercase tracking-wider font-primary">
+          <li class="nav-item relative"><a href="#" onclick="event.preventDefault();scrollToSection('sale-section')" class="nav-link text-sale-orange py-2 inline-block">Sale</a></li>
+          <li class="nav-item relative"><a href="#" onclick="event.preventDefault();scrollToSection('new-arrivals')" class="nav-link py-2 inline-block hover:text-sale-orange transition-colors">New Arrivals</a></li>
+          <li class="nav-item relative">
+            <a href="#" onclick="event.preventDefault()" class="nav-link py-2 inline-block hover:text-sale-orange transition-colors">Categories</a>
+            <div class="mega-menu absolute left-1/2 -translate-x-1/2 top-full bg-white border border-border-default shadow-lg z-50 w-[600px] p-6">
+              <div class="grid grid-cols-3 gap-6">
+                <div><h4 class="font-bold text-sm mb-3 text-grey-dark">By Type</h4><ul class="space-y-2 text-xs font-normal"><li><a href="#" onclick="event.preventDefault();filterByCategory('Burkha')" class="hover:text-sale-orange">Burkha</a></li><li><a href="#" onclick="event.preventDefault();filterByCategory('Abaya')" class="hover:text-sale-orange">Abaya</a></li><li><a href="#" onclick="event.preventDefault();filterByCategory('Niqab')" class="hover:text-sale-orange">Niqab</a></li><li><a href="#" onclick="event.preventDefault();filterByCategory('Hijab')" class="hover:text-sale-orange">Hijab</a></li></ul></div>
+                <div><h4 class="font-bold text-sm mb-3 text-grey-dark">By Fabric</h4><ul class="space-y-2 text-xs font-normal"><li><a href="#" onclick="event.preventDefault();filterByFabric('Lawn')" class="hover:text-sale-orange">Lawn</a></li><li><a href="#" onclick="event.preventDefault();filterByFabric('Cotton')" class="hover:text-sale-orange">Cotton</a></li><li><a href="#" onclick="event.preventDefault();filterByFabric('Chiffon')" class="hover:text-sale-orange">Chiffon</a></li><li><a href="#" onclick="event.preventDefault();filterByFabric('Silk')" class="hover:text-sale-orange">Silk</a></li></ul></div>
+                <div><img src="2.jpg" alt="Collection" class="w-full h-40 object-cover"></div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item relative"><a href="#" onclick="event.preventDefault();scrollToSection('lookbook')" class="nav-link py-2 inline-block hover:text-sale-orange transition-colors">Lookbook</a></li>
+          <li class="nav-item relative"><a href="#" onclick="event.preventDefault();scrollToSection('trending')" class="nav-link py-2 inline-block hover:text-sale-orange transition-colors">Trending</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- SHIPPING PROGRESS BAR -->
+  <div class="progress-bar"><div id="shipping-bar" class="progress-bar-fill" style="width:0%"></div></div>
+
+  <!-- SEARCH OVERLAY -->
+  <div id="search-overlay" class="fixed inset-0 z-[60] bg-white hidden">
+    <div class="max-w-container mx-auto px-4 pt-6">
+      <div class="flex items-center gap-4 border-b-2 border-grey-dark pb-3">
+        <i class="fa fa-search text-xl text-grey-dark"></i>
+        <input id="search-input" type="text" placeholder="Search burkha, abaya, hijab, niqab..." class="flex-1 text-lg font-primary outline-none" oninput="handleSearch(this.value)">
+        <button onclick="toggleSearch()" class="text-2xl text-grey-dark hover:text-danger-red transition-colors"><i class="fa fa-times"></i></button>
+      </div>
+      <div id="search-results" class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+      <p id="search-empty" class="mt-8 text-center text-grey-dark/50 hidden">No products found. Try a different search term.</p>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cart-overlay" class="fixed inset-0 z-[55] overlay hidden" onclick="toggleCart()"></div>
+  <div id="cart-drawer" class="fixed top-0 right-0 h-full w-[380px] max-w-[90vw] bg-white z-[56] shadow-2xl drawer flex flex-col" style="transform:translateX(100%)">
+    <div class="flex items-center justify-between p-4 border-b border-border-default">
+      <h3 class="text-lg font-bold uppercase tracking-wider font-primary">Your Cart</h3>
+      <button onclick="toggleCart()" class="text-xl text-grey-dark hover:text-danger-red"><i class="fa fa-times"></i></button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+    <div id="cart-empty" class="flex-1 flex items-center justify-center text-grey-dark/50 text-sm">Your cart is empty</div>
+    <div id="cart-footer" class="border-t border-border-default p-4 hidden">
+      <div class="flex justify-between mb-2 text-sm"><span>Subtotal</span><span id="cart-subtotal" class="font-bold">PKR 0</span></div>
+      <div id="shipping-msg" class="text-xs text-grey-dark/60 mb-3"></div>
+      <button onclick="checkout()" class="w-full bg-grey-dark text-white text-sm font-semibold uppercase tracking-wider py-3 rounded-pill hover:bg-black transition-colors">Checkout</button>
+      <button onclick="toggleCart()" class="w-full text-sm text-grey-dark/70 mt-2 hover:text-grey-dark transition-colors">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div id="wishlist-overlay" class="fixed inset-0 z-[55] overlay hidden" onclick="toggleWishlistDrawer()"></div>
+  <div id="wishlist-drawer" class="fixed top-0 right-0 h-full w-[380px] max-w-[90vw] bg-white z-[56] shadow-2xl drawer flex flex-col" style="transform:translateX(100%)">
+    <div class="flex items-center justify-between p-4 border-b border-border-default">
+      <h3 class="text-lg font-bold uppercase tracking-wider font-primary">Wishlist</h3>
+      <button onclick="toggleWishlistDrawer()" class="text-xl text-grey-dark hover:text-danger-red"><i class="fa fa-times"></i></button>
+    </div>
+    <div id="wishlist-items" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+    <div id="wishlist-empty" class="flex-1 flex items-center justify-center text-grey-dark/50 text-sm">Your wishlist is empty</div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickview-overlay" class="fixed inset-0 z-[60] overlay hidden" onclick="closeQuickView()"></div>
+  <div id="quickview-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[61] bg-white shadow-2xl w-[90vw] max-w-[700px] max-h-[90vh] overflow-y-auto hidden">
+    <button onclick="closeQuickView()" class="absolute top-3 right-3 text-xl text-grey-dark hover:text-danger-red z-10"><i class="fa fa-times"></i></button>
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="aspect-square overflow-hidden bg-grey-light"><img id="qv-image" src="" alt="" class="w-full h-full object-cover"></div>
+      <div class="p-6 flex flex-col justify-center">
+        <p id="qv-category" class="text-[11px] text-grey-dark/60 uppercase tracking-wide"></p>
+        <h2 id="qv-name" class="text-xl font-bold text-grey-dark mt-1 font-primary"></h2>
+        <div id="qv-price" class="mt-2"></div>
+        <div class="mt-4">
+          <p class="text-xs font-bold uppercase tracking-wide text-grey-dark mb-2">Size</p>
+          <div id="qv-sizes" class="flex gap-2 flex-wrap"></div>
+        </div>
+        <div class="mt-4 flex gap-2">
+          <div class="flex items-center border border-border-default">
+            <button onclick="qvQty(-1)" class="px-3 py-2 text-grey-dark hover:bg-grey-light transition-colors">-</button>
+            <span id="qv-qty" class="px-3 py-2 text-sm font-bold">1</span>
+            <button onclick="qvQty(1)" class="px-3 py-2 text-grey-dark hover:bg-grey-light transition-colors">+</button>
+          </div>
+          <button onclick="addToCartFromQV()" class="flex-1 bg-grey-dark text-white text-sm font-semibold uppercase tracking-wider py-2 hover:bg-black transition-colors">Add to Cart</button>
+        </div>
+        <button onclick="toggleWishlistFromQV()" id="qv-wishlist-btn" class="mt-3 text-sm text-grey-dark/70 hover:text-danger-red transition-colors"><i class="fa fa-heart-o mr-1"></i> Add to Wishlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT DROPDOWN -->
+  <div id="account-dropdown" class="fixed top-16 right-4 z-[55] bg-white border border-border-default shadow-lg w-64 p-4 hidden">
+    <h4 class="font-bold text-sm uppercase tracking-wider mb-3">My Account</h4>
+    <form onsubmit="event.preventDefault();showToast('Login feature coming soon!')">
+      <input type="email" placeholder="Email" class="w-full border border-border-default px-3 py-2 text-sm mb-2 outline-none focus:border-brand-blue">
+      <input type="password" placeholder="Password" class="w-full border border-border-default px-3 py-2 text-sm mb-3 outline-none focus:border-brand-blue">
+      <button type="submit" class="w-full bg-grey-dark text-white text-xs font-semibold uppercase tracking-wider py-2 hover:bg-black transition-colors">Sign In</button>
+    </form>
+    <p class="text-xs text-grey-dark/60 mt-3 text-center">New customer? <a href="#" onclick="event.preventDefault();showToast('Registration coming soon!')" class="text-brand-blue hover:underline">Create Account</a></p>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" class="fixed inset-0 z-[55] hidden">
+    <div class="absolute inset-0 bg-black/50" onclick="toggleMobileMenu()"></div>
+    <div class="absolute top-0 left-0 h-full w-[280px] bg-white shadow-2xl overflow-y-auto">
+      <div class="flex items-center justify-between p-4 border-b border-border-default">
+        <span class="font-bold text-lg uppercase tracking-wider font-primary">Menu</span>
+        <button onclick="toggleMobileMenu()" class="text-xl"><i class="fa fa-times"></i></button>
+      </div>
+      <ul class="p-4 space-y-3 text-sm font-semibold uppercase tracking-wider">
+        <li><a href="#" onclick="event.preventDefault();scrollToSection('sale-section');toggleMobileMenu()" class="text-sale-orange block py-1">Sale</a></li>
+        <li><a href="#" onclick="event.preventDefault();scrollToSection('new-arrivals');toggleMobileMenu()" class="block py-1 hover:text-sale-orange">New Arrivals</a></li>
+        <li><a href="#" onclick="event.preventDefault();filterByCategory('Burkha');toggleMobileMenu()" class="block py-1 hover:text-sale-orange">Burkha</a></li>
+        <li><a href="#" onclick="event.preventDefault();filterByCategory('Abaya');toggleMobileMenu()" class="block py-1 hover:text-sale-orange">Abaya</a></li>
+        <li><a href="#" onclick="event.preventDefault();filterByCategory('Niqab');toggleMobileMenu()" class="block py-1 hover:text-sale-orange">Niqab</a></li>
+        <li><a href="#" onclick="event.preventDefault();filterByCategory('Hijab');toggleMobileMenu()" class="block py-1 hover:text-sale-orange">Hijab</a></li>
+        <li><a href="#" onclick="event.preventDefault();scrollToSection('lookbook');toggleMobileMenu()" class="block py-1 hover:text-sale-orange">Lookbook</a></li>
+        <li><a href="#" onclick="event.preventDefault();scrollToSection('trending');toggleMobileMenu()" class="block py-1 hover:text-sale-orange">Trending</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HERO CAROUSEL -->
+  <section class="carousel-wrapper" id="heroBanner">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Slide 1 -->
+      <div class="carousel-slide">
+        <img src="1.jpg" alt="New Collection" class="w-full h-[300px] md:h-[500px] lg:h-[600px] object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent flex items-end">
+          <div class="max-w-container mx-auto px-4 pb-10 md:pb-16 w-full">
+            <p class="text-white/70 text-xs uppercase tracking-[4px] mb-2">New Season</p>
+            <h2 class="text-white text-2xl md:text-5xl font-bold uppercase tracking-wider font-primary leading-tight">New Collection<br>2026</h2>
+            <p class="text-white/80 text-sm mt-3 max-w-md">Discover our latest burkha and abaya designs crafted with premium fabrics</p>
+            <button onclick="scrollToSection('new-arrivals')" class="mt-5 bg-white text-grey-dark text-sm font-semibold uppercase tracking-wider px-8 py-3 hover:bg-grey-light transition-colors">Shop Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-slide">
+        <img src="5.jpg" alt="Sale" class="w-full h-[300px] md:h-[500px] lg:h-[600px] object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-sale-orange/70 via-sale-orange/20 to-transparent flex items-end">
+          <div class="max-w-container mx-auto px-4 pb-10 md:pb-16 w-full">
+            <p class="text-white/70 text-xs uppercase tracking-[4px] mb-2">Limited Time</p>
+            <h2 class="text-white text-2xl md:text-5xl font-bold uppercase tracking-wider font-primary leading-tight">Sale Up To<br>40% Off</h2>
+            <p class="text-white/80 text-sm mt-3 max-w-md">Grab your favourite burkhas and abayas at unbeatable prices</p>
+            <button onclick="scrollToSection('sale-section')" class="mt-5 bg-white text-sale-orange text-sm font-semibold uppercase tracking-wider px-8 py-3 hover:bg-grey-light transition-colors">Shop Sale</button>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="carousel-slide">
+        <img src="3.jpg" alt="Premium" class="w-full h-[300px] md:h-[500px] lg:h-[600px] object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent flex items-end">
+          <div class="max-w-container mx-auto px-4 pb-10 md:pb-16 w-full">
+            <p class="text-white/70 text-xs uppercase tracking-[4px] mb-2">Handcrafted</p>
+            <h2 class="text-white text-2xl md:text-5xl font-bold uppercase tracking-wider font-primary leading-tight">Premium<br>Collection</h2>
+            <p class="text-white/80 text-sm mt-3 max-w-md">Luxury silk and chiffon pieces for every special occasion</p>
+            <button onclick="scrollToSection('trending')" class="mt-5 bg-white text-grey-dark text-sm font-semibold uppercase tracking-wider px-8 py-3 hover:bg-grey-light transition-colors">Explore</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Carousel Controls -->
+    <button onclick="carouselPrev()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-grey-dark shadow-lg transition-all hover:scale-110 z-10" aria-label="Previous"><i class="fa fa-chevron-left"></i></button>
+    <button onclick="carouselNext()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-grey-dark shadow-lg transition-all hover:scale-110 z-10" aria-label="Next"><i class="fa fa-chevron-right"></i></button>
+    <!-- Dots -->
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+      <button onclick="carouselGoTo(0)" class="carousel-dot w-3 h-3 rounded-full border-2 border-white dot-active transition-all" aria-label="Slide 1"></button>
+      <button onclick="carouselGoTo(1)" class="carousel-dot w-3 h-3 rounded-full border-2 border-white bg-transparent transition-all" aria-label="Slide 2"></button>
+      <button onclick="carouselGoTo(2)" class="carousel-dot w-3 h-3 rounded-full border-2 border-white bg-transparent transition-all" aria-label="Slide 3"></button>
+    </div>
+  </section>
+
+  <!-- CATEGORY THUMBNAILS -->
+  <section class="py-6 border-b border-border-default">
+    <div class="max-w-container mx-auto px-4">
+      <div class="flex items-center justify-center gap-4 md:gap-8 overflow-x-auto pb-2">
+        <button onclick="filterByCategory('Burkha')" class="flex flex-col items-center gap-2 min-w-[80px] group">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-border-default group-hover:border-brand-blue transition-all group-hover:shadow-md"><img src="1.jpg" alt="Burkha" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"></div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-grey-dark group-hover:text-brand-blue transition-colors">Burkha</span>
+        </button>
+        <button onclick="filterByCategory('Abaya')" class="flex flex-col items-center gap-2 min-w-[80px] group">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-border-default group-hover:border-brand-blue transition-all group-hover:shadow-md"><img src="2.jpg" alt="Abaya" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"></div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-grey-dark group-hover:text-brand-blue transition-colors">Abaya</span>
+        </button>
+        <button onclick="filterByCategory('Niqab')" class="flex flex-col items-center gap-2 min-w-[80px] group">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-border-default group-hover:border-brand-blue transition-all group-hover:shadow-md"><img src="3.jpg" alt="Niqab" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"></div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-grey-dark group-hover:text-brand-blue transition-colors">Niqab</span>
+        </button>
+        <button onclick="filterByCategory('Hijab')" class="flex flex-col items-center gap-2 min-w-[80px] group">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-border-default group-hover:border-brand-blue transition-all group-hover:shadow-md"><img src="4.jpg" alt="Hijab" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"></div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-grey-dark group-hover:text-brand-blue transition-colors">Hijab</span>
+        </button>
+        <button onclick="scrollToSection('sale-section')" class="flex flex-col items-center gap-2 min-w-[80px] group">
+          <div class="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-border-default group-hover:border-sale-orange transition-all group-hover:shadow-md"><img src="6.jpg" alt="Sale" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"></div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-sale-orange">Sale</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="py-12" id="new-arrivals">
+    <div class="max-w-container mx-auto px-4">
+      <div class="text-center mb-8"><h2 class="text-xl md:text-2xl font-bold uppercase tracking-wider font-secondary text-grey-dark">New Arrivals</h2><div class="w-12 h-0.5 bg-grey-dark mx-auto mt-2"></div></div>
+      <div id="new-arrivals-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+      <div class="text-center mt-8"><button onclick="scrollToSection('trending')" class="inline-block bg-grey-dark text-white text-sm font-semibold uppercase tracking-wider px-8 py-3 rounded-pill hover:bg-black transition-colors">View All</button></div>
+    </div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section class="py-12 bg-grey-light" id="lookbook">
+    <div class="max-w-container mx-auto px-4">
+      <div class="text-center mb-8"><h2 class="text-xl md:text-2xl font-bold uppercase tracking-wider font-secondary text-grey-dark">Lookbook</h2><div class="w-12 h-0.5 bg-grey-dark mx-auto mt-2"></div></div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="#" onclick="event.preventDefault();filterByCategory('Burkha')" class="block overflow-hidden relative group"><img src="1.jpg" alt="Burkha Lookbook" class="lookbook-img w-full h-[250px] md:h-[350px] object-cover transition-transform duration-300"><div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><span class="text-white font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity text-lg">Burkha</span></div></a>
+        <a href="#" onclick="event.preventDefault();filterByCategory('Abaya')" class="block overflow-hidden relative group"><img src="2.jpg" alt="Abaya Lookbook" class="lookbook-img w-full h-[250px] md:h-[350px] object-cover transition-transform duration-300"><div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><span class="text-white font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity text-lg">Abaya</span></div></a>
+        <a href="#" onclick="event.preventDefault();filterByCategory('Niqab')" class="block overflow-hidden relative group"><img src="7.jpg" alt="Niqab Lookbook" class="lookbook-img w-full h-[250px] md:h-[350px] object-cover transition-transform duration-300"><div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><span class="text-white font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity text-lg">Niqab</span></div></a>
+        <a href="#" onclick="event.preventDefault();filterByCategory('Hijab')" class="block overflow-hidden relative group"><img src="8.jpg" alt="Hijab Lookbook" class="lookbook-img w-full h-[250px] md:h-[350px] object-cover transition-transform duration-300"><div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center"><span class="text-white font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity text-lg">Hijab</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALE -->
+  <section class="py-12" id="sale-section">
+    <div class="max-w-container mx-auto px-4">
+      <div class="text-center mb-8"><h2 class="text-xl md:text-2xl font-bold uppercase tracking-wider font-secondary text-sale-orange">Sale Is Live</h2><div class="w-12 h-0.5 bg-sale-orange mx-auto mt-2"></div></div>
+      <div id="sale-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- COLLECTION BANNERS -->
+  <section class="py-12 bg-grey-light">
+    <div class="max-w-container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button onclick="filterByCategory('Burkha')" class="block relative overflow-hidden group text-left"><img src="5.jpg" alt="Burkha Collection" class="w-full h-[300px] md:h-[400px] object-cover group-hover:scale-105 transition-transform duration-500"><div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-end p-6"><div><h3 class="text-white text-xl font-bold uppercase tracking-wider">Burkha Collection</h3><span class="text-white text-sm underline mt-1 inline-block">Shop Now</span></div></div></button>
+        <button onclick="filterByCategory('Abaya')" class="block relative overflow-hidden group text-left"><img src="6.jpg" alt="Abaya Collection" class="w-full h-[300px] md:h-[400px] object-cover group-hover:scale-105 transition-transform duration-500"><div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-end p-6"><div><h3 class="text-white text-xl font-bold uppercase tracking-wider">Abaya Collection</h3><span class="text-white text-sm underline mt-1 inline-block">Shop Now</span></div></div></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING -->
+  <section class="py-12" id="trending">
+    <div class="max-w-container mx-auto px-4">
+      <div class="text-center mb-8"><h2 class="text-xl md:text-2xl font-bold uppercase tracking-wider font-secondary text-grey-dark">Trending Now</h2><div class="w-12 h-0.5 bg-grey-dark mx-auto mt-2"></div></div>
+      <div id="trending-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="py-8 border-t border-b border-border-default bg-grey-light">
+    <div class="max-w-container mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="flex flex-col items-center gap-2"><i class="fa fa-truck text-2xl text-grey-dark"></i><h4 class="text-xs font-bold uppercase tracking-wide text-grey-dark">Free Shipping</h4><p class="text-[11px] text-grey-dark/60">On orders above PKR 3,000</p></div>
+        <div class="flex flex-col items-center gap-2"><i class="fa fa-refresh text-2xl text-grey-dark"></i><h4 class="text-xs font-bold uppercase tracking-wide text-grey-dark">Easy Returns</h4><p class="text-[11px] text-grey-dark/60">30-day return policy</p></div>
+        <div class="flex flex-col items-center gap-2"><i class="fa fa-lock text-2xl text-grey-dark"></i><h4 class="text-xs font-bold uppercase tracking-wide text-grey-dark">Secure Payment</h4><p class="text-[11px] text-grey-dark/60">100% secure checkout</p></div>
+        <div class="flex flex-col items-center gap-2"><i class="fa fa-headphones text-2xl text-grey-dark"></i><h4 class="text-xs font-bold uppercase tracking-wide text-grey-dark">24/7 Support</h4><p class="text-[11px] text-grey-dark/60">Dedicated customer care</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="py-12">
+    <div class="max-w-container mx-auto px-4 text-center">
+      <h2 class="text-xl md:text-2xl font-bold uppercase tracking-wider font-secondary text-grey-dark">Stay Connected</h2>
+      <p class="text-sm text-grey-dark/70 mt-2 mb-6">Subscribe to our newsletter for the latest collections and exclusive offers.</p>
+      <form class="flex items-center justify-center max-w-md mx-auto gap-0" onsubmit="event.preventDefault();subscribeNewsletter()">
+        <input id="newsletter-email" type="email" placeholder="Enter your email address" required class="flex-1 border border-border-default border-r-0 px-4 py-3 text-sm text-grey-dark outline-none focus:border-brand-blue transition-colors">
+        <button type="submit" class="bg-grey-dark text-white text-sm font-semibold uppercase tracking-wider px-6 py-3 hover:bg-black transition-colors">Subscribe</button>
+      </form>
+      <div class="flex items-center justify-center gap-4 mt-6">
+        <a href="#" onclick="event.preventDefault();showToast('Follow us on Facebook!')" class="text-grey-dark hover:text-brand-blue transition-colors text-xl"><i class="fa fa-facebook"></i></a>
+        <a href="#" onclick="event.preventDefault();showToast('Follow us on Instagram!')" class="text-grey-dark hover:text-brand-blue transition-colors text-xl"><i class="fa fa-instagram"></i></a>
+        <a href="#" onclick="event.preventDefault();showToast('Follow us on Twitter!')" class="text-grey-dark hover:text-brand-blue transition-colors text-xl"><i class="fa fa-twitter"></i></a>
+        <a href="#" onclick="event.preventDefault();showToast('Follow us on Pinterest!')" class="text-grey-dark hover:text-brand-blue transition-colors text-xl"><i class="fa fa-pinterest"></i></a>
+        <a href="#" onclick="event.preventDefault();showToast('Subscribe on YouTube!')" class="text-grey-dark hover:text-brand-blue transition-colors text-xl"><i class="fa fa-youtube-play"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-grey-dark text-white">
+    <div class="max-w-container mx-auto px-4 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div><h4 class="text-sm font-bold uppercase tracking-wider mb-4">Help</h4><ul class="space-y-2 text-xs text-white/70"><li><a href="#" onclick="event.preventDefault();showToast('Order tracking coming soon!')" class="hover:text-white transition-colors">Track Your Order</a></li><li><a href="#" onclick="event.preventDefault();showToast('Free shipping on orders above PKR 3,000')" class="hover:text-white transition-colors">Shipping &amp; Delivery</a></li><li><a href="#" onclick="event.preventDefault();showToast('30-day easy return policy')" class="hover:text-white transition-colors">Returns &amp; Exchanges</a></li><li><a href="#" onclick="event.preventDefault();showToast('FAQ page coming soon!')" class="hover:text-white transition-colors">FAQs</a></li><li><a href="#" onclick="event.preventDefault();showToast('Email us at info@burkhaghar.pk')" class="hover:text-white transition-colors">Contact Us</a></li></ul></div>
+        <div><h4 class="text-sm font-bold uppercase tracking-wider mb-4">About</h4><ul class="space-y-2 text-xs text-white/70"><li><a href="#" onclick="event.preventDefault();showToast('Our story page coming soon!')" class="hover:text-white transition-colors">Our Story</a></li><li><a href="#" onclick="event.preventDefault();showToast('Store locator coming soon!')" class="hover:text-white transition-colors">Store Locator</a></li><li><a href="#" onclick="event.preventDefault();showToast('Careers page coming soon!')" class="hover:text-white transition-colors">Careers</a></li><li><a href="#" onclick="event.preventDefault();showToast('Blog coming soon!')" class="hover:text-white transition-colors">Blog</a></li></ul></div>
+        <div><h4 class="text-sm font-bold uppercase tracking-wider mb-4">Shop</h4><ul class="space-y-2 text-xs text-white/70"><li><a href="#" onclick="event.preventDefault();scrollToSection('new-arrivals')" class="hover:text-white transition-colors">New Arrivals</a></li><li><a href="#" onclick="event.preventDefault();filterByCategory('Burkha')" class="hover:text-white transition-colors">Burkha Collection</a></li><li><a href="#" onclick="event.preventDefault();filterByCategory('Abaya')" class="hover:text-white transition-colors">Abaya Collection</a></li><li><a href="#" onclick="event.preventDefault();filterByCategory('Hijab')" class="hover:text-white transition-colors">Hijab &amp; Niqab</a></li><li><a href="#" onclick="event.preventDefault();scrollToSection('sale-section')" class="hover:text-white transition-colors">Sale</a></li></ul></div>
+        <div><h4 class="text-sm font-bold uppercase tracking-wider mb-4">Contact</h4><ul class="space-y-2 text-xs text-white/70"><li><i class="fa fa-phone mr-2"></i>+92 111 222 333</li><li><i class="fa fa-envelope mr-2"></i>info@burkhaghar.pk</li><li><i class="fa fa-clock-o mr-2"></i>Mon - Sat: 10AM - 8PM</li></ul></div>
+      </div>
+    </div>
+    <div class="border-t border-white/20"><div class="max-w-container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-2"><p class="text-xs text-white/50">&copy; 2026 Burkha Ghar. All rights reserved.</p><div class="flex items-center gap-4 text-xs text-white/50"><a href="#" onclick="event.preventDefault();showToast('Privacy policy coming soon!')" class="hover:text-white transition-colors">Privacy Policy</a><a href="#" onclick="event.preventDefault();showToast('Terms of service coming soon!')" class="hover:text-white transition-colors">Terms of Service</a></div></div></div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="scroll-top fixed bottom-24 right-6 bg-grey-dark text-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center hover:bg-black transition-colors z-40"><i class="fa fa-chevron-up"></i></button>
+
+  <!-- CHAT -->
+  <button onclick="showToast('Live chat coming soon! Email us at info@burkhaghar.pk')" class="fixed bottom-6 right-6 bg-brand-blue text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:bg-blue-600 transition-colors z-40"><i class="fa fa-comments text-xl"></i></button>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 items-center"></div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // STATE
+    let cart = JSON.parse(localStorage.getItem('bg_cart') || '[]');
+    let wishlist = JSON.parse(localStorage.getItem('bg_wishlist') || '[]');
+    let qvProduct = null, qvSize = null, qvQuantity = 1;
+
+    // === CAROUSEL ===
+    let carouselIndex = 0;
+    let carouselTimer = null;
+    const track = document.getElementById('carouselTrack');
+    const totalSlides = document.querySelectorAll('.carousel-slide').length;
+    const carouselDots = document.querySelectorAll('.carousel-dot');
+
+    function carouselGoTo(i) {
+      carouselIndex = i;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      carouselDots.forEach((d, idx) => {
+        d.classList.toggle('dot-active', idx === i);
+        d.style.background = idx === i ? 'white' : 'transparent';
+      });
+      resetCarouselTimer();
+    }
+    function carouselNext() { carouselGoTo((carouselIndex + 1) % totalSlides); }
+    function carouselPrev() { carouselGoTo((carouselIndex - 1 + totalSlides) % totalSlides); }
+    function resetCarouselTimer() {
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(carouselNext, 5000);
+    }
+    // Touch/swipe support
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+    track.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) { diff > 0 ? carouselNext() : carouselPrev(); }
+    }, {passive:true});
+    resetCarouselTimer();
+
+    // === PRODUCT CARD ===
+    function renderCard(p) {
+      const inWish = wishlist.includes(p.id);
+      const priceHTML = p.salePrice
+        ? `<div class="flex items-center gap-2 mt-1"><p class="text-sm font-bold text-sale-orange">PKR ${p.salePrice.toLocaleString()}</p><p class="text-xs text-grey-dark/50 line-through">PKR ${p.price.toLocaleString()}</p></div>`
+        : `<p class="text-sm font-bold text-grey-dark mt-1">PKR ${p.price.toLocaleString()}</p>`;
+      const saleBadge = p.salePrice ? `<span class="absolute top-3 left-3 bg-sale-orange text-white text-[10px] font-bold px-2 py-1 uppercase">Sale</span>` : '';
+      return `<div class="product-card group cursor-pointer">
+        <div class="relative aspect-product overflow-hidden border border-border-default bg-grey-light">
+          <img src="${p.image}" alt="${p.name}" class="card-img absolute inset-0 w-full h-full object-cover">
+          ${saleBadge}
+          <button onclick="event.stopPropagation();toggleWishlist(${p.id})" class="wishlist-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-grey-dark/60 hover:text-danger-red transition-all shadow-sm z-10 ${inWish?'active':''}" aria-label="Wishlist"><i class="fa ${inWish?'fa-heart text-danger-red':'fa-heart-o'} text-sm"></i></button>
+          <div class="quick-view-bar absolute bottom-0 left-0 right-0 bg-grey-dark/90 text-white text-center py-2.5 text-xs font-semibold uppercase tracking-wider cursor-pointer z-10" onclick="openQuickView(${p.id})">Quick View</div>
+        </div>
+        <div class="pt-3 pb-2" onclick="openQuickView(${p.id})">
+          <p class="text-[11px] text-grey-dark/60 uppercase tracking-wide">${p.type} | ${p.fabric}</p>
+          <h3 class="text-sm font-semibold text-grey-dark mt-1 leading-tight">${p.name}</h3>
+          ${priceHTML}
+        </div>
+      </div>`;
+    }
+
+    function renderGrids() {
+      const newArr = PRODUCTS.filter(p => !p.salePrice);
+      const sale = PRODUCTS.filter(p => p.salePrice);
+      document.getElementById('new-arrivals-grid').innerHTML = newArr.map(renderCard).join('');
+      document.getElementById('sale-grid').innerHTML = sale.map(renderCard).join('');
+      document.getElementById('trending-grid').innerHTML = [...PRODUCTS].reverse().map(renderCard).join('');
+    }
+
+    // === CART ===
+    function saveCart() { localStorage.setItem('bg_cart', JSON.stringify(cart)); updateCartUI(); }
+    function addToCart(productId, size, qty) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const existing = cart.find(c => c.id === productId && c.size === size);
+      if (existing) { existing.qty += qty; } else { cart.push({ id: productId, size, qty, name: p.name, price: p.salePrice || p.price, image: p.image }); }
+      saveCart();
+      showToast(`${p.name} added to cart!`);
+    }
+    function removeFromCart(index) { cart.splice(index, 1); saveCart(); }
+    function updateCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty < 1) cart.splice(index, 1);
+      saveCart();
+    }
+    function updateCartUI() {
+      const count = cart.reduce((s, c) => s + c.qty, 0);
+      const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-empty').classList.toggle('hidden', cart.length > 0);
+      document.getElementById('cart-footer').classList.toggle('hidden', cart.length === 0);
+      document.getElementById('cart-subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+      const pct = Math.min((subtotal / 3000) * 100, 100);
+      document.getElementById('shipping-bar').style.width = pct + '%';
+      document.getElementById('shipping-msg').textContent = subtotal >= 3000 ? '\u2713 You qualify for free shipping!' : `Add PKR ${(3000 - subtotal).toLocaleString()} more for free shipping`;
+      document.getElementById('cart-items').innerHTML = cart.map((c, i) => `
+        <div class="flex gap-3 border-b border-border-default pb-3">
+          <img src="${c.image}" alt="${c.name}" class="w-16 h-20 object-cover flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-semibold text-grey-dark truncate">${c.name}</h4>
+            <p class="text-xs text-grey-dark/60">Size: ${c.size}</p>
+            <p class="text-sm font-bold text-grey-dark mt-1">PKR ${c.price.toLocaleString()}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <button onclick="updateCartQty(${i},-1)" class="w-6 h-6 border border-border-default flex items-center justify-center text-xs hover:bg-grey-light">-</button>
+              <span class="text-xs font-bold">${c.qty}</span>
+              <button onclick="updateCartQty(${i},1)" class="w-6 h-6 border border-border-default flex items-center justify-center text-xs hover:bg-grey-light">+</button>
+            </div>
+          </div>
+          <button onclick="removeFromCart(${i})" class="text-grey-dark/40 hover:text-danger-red transition-colors self-start"><i class="fa fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+    function toggleCart() {
+      const d = document.getElementById('cart-drawer'), o = document.getElementById('cart-overlay');
+      const isOpen = d.classList.contains('open');
+      d.classList.toggle('open'); o.classList.toggle('hidden');
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+    function checkout() {
+      if (cart.length === 0) return;
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      showToast(`Order placed! Total: PKR ${total.toLocaleString()}. Thank you!`);
+      cart = []; saveCart(); toggleCart();
+    }
+
+    // === WISHLIST ===
+    function toggleWishlist(id) {
+      const i = wishlist.indexOf(id);
+      if (i > -1) { wishlist.splice(i, 1); } else { wishlist.push(id); }
+      localStorage.setItem('bg_wishlist', JSON.stringify(wishlist));
+      updateWishlistUI(); renderGrids();
+    }
+    function updateWishlistUI() {
+      document.getElementById('wishlist-count').textContent = wishlist.length;
+      document.getElementById('wishlist-empty').classList.toggle('hidden', wishlist.length > 0);
+      const items = wishlist.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      document.getElementById('wishlist-items').innerHTML = items.map(p => `
+        <div class="flex gap-3 border-b border-border-default pb-3">
+          <img src="${p.image}" alt="${p.name}" class="w-16 h-20 object-cover flex-shrink-0 cursor-pointer" onclick="toggleWishlistDrawer();openQuickView(${p.id})">
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-semibold text-grey-dark truncate">${p.name}</h4>
+            <p class="text-sm font-bold mt-1 ${p.salePrice?'text-sale-orange':'text-grey-dark'}">PKR ${(p.salePrice||p.price).toLocaleString()}</p>
+            <button onclick="addToCart(${p.id},'${p.sizes[0]}',1);toggleWishlist(${p.id})" class="text-xs text-brand-blue hover:underline mt-1">Move to Cart</button>
+          </div>
+          <button onclick="toggleWishlist(${p.id})" class="text-grey-dark/40 hover:text-danger-red transition-colors self-start"><i class="fa fa-times"></i></button>
+        </div>
+      `).join('');
+    }
+    function toggleWishlistDrawer() {
+      const d = document.getElementById('wishlist-drawer'), o = document.getElementById('wishlist-overlay');
+      const isOpen = d.classList.contains('open');
+      d.classList.toggle('open'); o.classList.toggle('hidden');
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+
+    // === QUICK VIEW ===
+    function openQuickView(id) {
+      qvProduct = PRODUCTS.find(p => p.id === id); qvSize = null; qvQuantity = 1;
+      if (!qvProduct) return;
+      document.getElementById('qv-image').src = qvProduct.image;
+      document.getElementById('qv-name').textContent = qvProduct.name;
+      document.getElementById('qv-category').textContent = `${qvProduct.type} | ${qvProduct.fabric} | ${qvProduct.category}`;
+      document.getElementById('qv-qty').textContent = '1';
+      const priceHTML = qvProduct.salePrice
+        ? `<span class="text-xl font-bold text-sale-orange">PKR ${qvProduct.salePrice.toLocaleString()}</span> <span class="text-sm text-grey-dark/50 line-through ml-2">PKR ${qvProduct.price.toLocaleString()}</span>`
+        : `<span class="text-xl font-bold text-grey-dark">PKR ${qvProduct.price.toLocaleString()}</span>`;
+      document.getElementById('qv-price').innerHTML = priceHTML;
+      document.getElementById('qv-sizes').innerHTML = qvProduct.sizes.map(s => `<button onclick="selectSize('${s}',this)" class="size-btn border border-border-default px-3 py-1.5 text-xs font-semibold hover:bg-grey-dark hover:text-white transition-colors">${s}</button>`).join('');
+      const inWish = wishlist.includes(id);
+      document.getElementById('qv-wishlist-btn').innerHTML = `<i class="fa ${inWish?'fa-heart text-danger-red':'fa-heart-o'} mr-1"></i> ${inWish?'Remove from':'Add to'} Wishlist`;
+      document.getElementById('quickview-modal').classList.remove('hidden');
+      document.getElementById('quickview-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeQuickView() {
+      document.getElementById('quickview-modal').classList.add('hidden');
+      document.getElementById('quickview-overlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    function selectSize(s, el) {
+      qvSize = s;
+      document.querySelectorAll('#qv-sizes .size-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function qvQty(d) { qvQuantity = Math.max(1, qvQuantity + d); document.getElementById('qv-qty').textContent = qvQuantity; }
+    function addToCartFromQV() {
+      if (!qvProduct) return;
+      if (!qvSize) { showToast('Please select a size'); return; }
+      addToCart(qvProduct.id, qvSize, qvQuantity);
+      closeQuickView();
+    }
+    function toggleWishlistFromQV() { if (qvProduct) { toggleWishlist(qvProduct.id); openQuickView(qvProduct.id); } }
+
+    // === SEARCH ===
+    function toggleSearch() {
+      const el = document.getElementById('search-overlay');
+      el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) { document.getElementById('search-input').focus(); document.body.style.overflow = 'hidden'; }
+      else { document.body.style.overflow = ''; document.getElementById('search-input').value = ''; document.getElementById('search-results').innerHTML = ''; document.getElementById('search-empty').classList.add('hidden'); }
+    }
+    function handleSearch(q) {
+      const term = q.toLowerCase().trim();
+      if (!term) { document.getElementById('search-results').innerHTML = ''; document.getElementById('search-empty').classList.add('hidden'); return; }
+      const results = PRODUCTS.filter(p => p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term) || p.fabric.toLowerCase().includes(term) || p.type.toLowerCase().includes(term));
+      document.getElementById('search-results').innerHTML = results.map(renderCard).join('');
+      document.getElementById('search-empty').classList.toggle('hidden', results.length > 0);
+    }
+    function filterByCategory(cat) { toggleSearch(); document.getElementById('search-input').value = cat; handleSearch(cat); }
+    function filterByFabric(fab) { toggleSearch(); document.getElementById('search-input').value = fab; handleSearch(fab); }
+
+    // === UI HELPERS ===
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function toggleAccount() { document.getElementById('account-dropdown').classList.toggle('hidden'); }
+    document.addEventListener('click', e => { const dd = document.getElementById('account-dropdown'); if (!dd.classList.contains('hidden') && !dd.contains(e.target) && !e.target.closest('[aria-label="Account"]')) dd.classList.add('hidden'); });
+    function scrollToSection(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    window.addEventListener('scroll', () => { document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400); });
+    function subscribeNewsletter() {
+      const email = document.getElementById('newsletter-email').value;
+      if (email) { showToast(`Subscribed with ${email}! Thank you.`); document.getElementById('newsletter-email').value = ''; }
+    }
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast bg-grey-dark text-white px-6 py-3 text-sm font-primary shadow-lg rounded';
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+
+    // INIT
+    renderGrids(); updateCartUI(); updateWishlistUI();
+  </script>
+</body>
+</html>
